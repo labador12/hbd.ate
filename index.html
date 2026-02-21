@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>red rose · birthday envelope</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #3f1c1c 0%, #6b2e2e 100%);
+            font-family: 'Segoe UI', 'Brush Script MT', cursive, system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ---- butterflies container (flying all over) ---- */
+        .butterflies {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 50px;
+            height: 40px;
+            opacity: 0;
+            filter: drop-shadow(0 6px 10px rgba(180, 40, 40, 0.5));
+            animation: fly 18s infinite ease-in-out;
+        }
+
+        .butterfly::before,
+        .butterfly::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 34px;
+            background: radial-gradient(circle at 30% 30%, #fbc1c1, #e57373);
+            border-radius: 70% 30% 60% 40% / 50% 40% 60% 50%;
+            transform: rotate(15deg);
+            box-shadow: 0 8px 12px rgba(110, 20, 20, 0.3);
+            border: 1px solid rgba(255, 200, 200, 0.7);
+        }
+
+        .butterfly::after {
+            left: 18px;
+            background: radial-gradient(circle at 20% 40%, #f59898, #c53a3a);
+            transform: rotate(-15deg) scaleX(-1);
+            box-shadow: 0 8px 12px rgba(110, 20, 20, 0.25);
+        }
+
+        .butterfly .body {
+            position: absolute;
+            top: 8px;
+            left: 22px;
+            width: 8px;
+            height: 26px;
+            background: #4a2810;
+            border-radius: 40%;
+            z-index: 2;
+            transform: rotate(2deg);
+        }
+
+        /* antennae */
+        .butterfly .ant1,
+        .butterfly .ant2 {
+            position: absolute;
+            width: 12px;
+            height: 2px;
+            background: #4a2810;
+            top: 6px;
+            left: 19px;
+            transform: rotate(-25deg);
+            border-radius: 1px;
+        }
+        .butterfly .ant2 {
+            left: 29px;
+            transform: rotate(25deg);
+        }
+
+        /* different red shades for butterflies */
+        .butterfly:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+        .butterfly:nth-child(2) { left: 75%; top: 60%; animation-delay: 2s; }
+        .butterfly:nth-child(3) { left: 20%; top: 80%; animation-delay: 5s; }
+        .butterfly:nth-child(4) { left: 85%; top: 15%; animation-delay: 1s; }
+        .butterfly:nth-child(5) { left: 45%; top: 40%; animation-delay: 7s; }
+        .butterfly:nth-child(6) { left: 10%; top: 45%; animation-delay: 4s; }
+        .butterfly:nth-child(7) { left: 60%; top: 75%; animation-delay: 9s; }
+        .butterfly:nth-child(8) { left: 30%; top: 20%; animation-delay: 12s; }
+
+        .butterfly:nth-child(1)::before { background: radial-gradient(circle at 30%, #fcd4d4, #e64c4c); }
+        .butterfly:nth-child(2)::before { background: radial-gradient(circle at 30%, #fbb1b1, #d32f2f); }
+        .butterfly:nth-child(3)::before { background: radial-gradient(circle at 30%, #fda5a5, #b71c1c); }
+        .butterfly:nth-child(4)::before { background: radial-gradient(circle at 30%, #fbc0c0, #e53935); }
+        .butterfly:nth-child(5)::before { background: radial-gradient(circle at 30%, #f9b9b9, #c62828); }
+        .butterfly:nth-child(6)::before { background: radial-gradient(circle at 30%, #ffc5c5, #f44336); }
+        .butterfly:nth-child(7)::before { background: radial-gradient(circle at 30%, #f8aaaa, #b71c1c); }
+        .butterfly:nth-child(8)::before { background: radial-gradient(circle at 30%, #fbcbcb, #d50000); }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 0; }
+            10% { opacity: 0.9; }
+            25% { transform: translate(25vw, -15vh) rotate(25deg) scale(0.7); }
+            40% { transform: translate(40vw, -25vh) rotate(-10deg) scale(0.9); }
+            60% { transform: translate(60vw, -10vh) rotate(15deg) scale(0.6); }
+            75% { transform: translate(75vw, -35vh) rotate(-5deg) scale(0.8); }
+            90% { opacity: 0.8; }
+            100% { transform: translate(100vw, -60vh) rotate(30deg) scale(0.3); opacity: 0; }
+        }
+
+        /* main envelope card - red rose theme */
+        .envelope-wrapper {
+            perspective: 1600px;
+            width: 100%;
+            max-width: 750px;
+            margin: 20px;
+            z-index: 20;
+            transition: transform 0.3s;
+        }
+
+        .envelope-card {
+            background: #fff3e6;
+            background-image: radial-gradient(circle at 30% 30%, rgba(230, 120, 120, 0.15) 2px, transparent 2px), 
+                              radial-gradient(circle at 70% 80%, rgba(200, 60, 60, 0.2) 1px, transparent 2px);
+            background-size: 40px 40px, 60px 60px;
+            border-radius: 24px 24px 24px 24px;
+            box-shadow: 0 30px 40px rgba(90, 10, 10, 0.5), 0 0 0 2px #b34343, 0 0 0 6px #fad2d2;
+            padding: 28px 24px 38px 24px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            border: 1px solid #fbb5b5;
+        }
+
+        .envelope-card:hover {
+            transform: rotateX(2deg) rotateY(1deg) translateY(-8px);
+            box-shadow: 0 40px 50px rgba(110, 10, 10, 0.6), 0 0 0 2px #b22d2d, 0 0 0 6px #fbc1c1;
+        }
+
+        /* envelope flap (top) - rose tint */
+        .envelope-flap {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 50px;
+            background: #e4b3b3;
+            clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+            border-radius: 30px 30px 0 0;
+            border: 2px solid #b35e5e;
+            border-bottom: none;
+            box-shadow: 0 -8px 12px rgba(110, 20, 20, 0.2);
+            z-index: 5;
+        }
+
+        .envelope-flap::after {
+            content: '🌹';
+            position: absolute;
+            font-size: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -22px;
+            filter: drop-shadow(2px 6px 4px #a73838);
+        }
+
+        /* letter inside - now with rose to the right */
+        .birthday-letter {
+            background: #fff8f2;
+            padding: 32px 20px 32px 28px;
+            border-radius: 30px 30px 18px 18px;
+            margin-top: 12px;
+            border: 2px dashed #d88b8b;
+            box-shadow: inset 0 0 30px #ffe1e1, 0 6px 0 #b85c5c;
+            font-family: 'Comic Sans MS', 'cursive', 'Segoe UI', sans-serif;
+            transition: all 0.4s;
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .birthday-letter:hover {
+            background: #fffaf5;
+            box-shadow: inset 0 0 40px #fec9c9, 0 8px 0 #9f4545;
+            transform: scale(1.005);
+        }
+
+        /* left column: text takes most space */
+        .letter-text {
+            flex: 3;
+            min-width: 260px;
+        }
+
+        /* right column: simple rose drawing */
+        .rose-side {
+            flex: 0 0 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin-top: 30px;
+            animation: gentleSway 4s infinite alternate ease-in-out;
+        }
+
+        .simple-rose {
+            font-size: 5rem;
+            line-height: 1;
+            filter: drop-shadow(0 8px 10px #b34444);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .simple-rose:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .stem-leaf {
+            font-size: 2.5rem;
+            line-height: 0.8;
+            color: #2e7d32;
+            filter: drop-shadow(0 4px 4px #1f5a22);
+            letter-spacing: -8px;
+        }
+
+        @keyframes gentleSway {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            color: #aa2b2b;
+            text-align: center;
+            margin-bottom: 16px;
+            text-shadow: 3px 3px 0 #fbbbbb;
+            letter-spacing: 2px;
+            transform: rotate(-0.5deg);
+        }
+
+        .greeting {
+            font-size: 1.7rem;
+            color: #b13e3e;
+            font-weight: bold;
+            margin: 12px 0 8px;
+            display: inline-block;
+            border-bottom: 3px dotted #e6a2a2;
+        }
+
+        .message {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #4d2a2a;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-size: 2rem;
+            font-family: 'Brush Script MT', cursive;
+            text-align: right;
+            color: #aa2e2e;
+            margin-top: 25px;
+            border-top: 2px solid #f8b5b5;
+            padding-top: 18px;
+        }
+
+        .signature i {
+            font-size: 2rem;
+            color: #b13e3e;
+        }
+
+        .heart-badge {
+            display: inline-block;
+            background: #fcd4d4;
+            border-radius: 50px;
+            padding: 6px 20px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            border: 2px solid #d67a7a;
+            box-shadow: 0 4px 0 #a14343;
+            color: #631d1d;
+        }
+
+        /* stamp with rose */
+        .stamp {
+            position: absolute;
+            bottom: 25px;
+            right: 35px;
+            width: 65px;
+            height: 65px;
+            background: #dc9f9f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transform: rotate(10deg);
+            border: 3px solid #b34040;
+            box-shadow: 2px 6px 0 #7e2f2f;
+            transition: 0.2s;
+        }
+
+        .stamp:hover {
+            transform: rotate(0deg) scale(1.1);
+            background: #e6b2b2;
+        }
+
+        .address {
+            font-family: monospace;
+            font-size: 1rem;
+            color: #684242;
+            letter-spacing: 1px;
+            background: #f3d6d6;
+            padding: 12px 18px;
+            border-radius: 30px;
+            width: fit-content;
+            margin-bottom: 16px;
+            border: 1px solid #b36262;
+        }
+
+        .open-me {
+            text-align: center;
+            margin: 10px 0 -10px;
+            font-size: 1.1rem;
+            color: #a53131;
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100%{ transform: translateY(0); }
+            50%{ transform: translateY(-5px); }
+        }
+
+        /* sparkles */
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: twinkle 3s infinite alternate;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(1);}
+            100% { opacity: 1; transform: scale(1.3); text-shadow: 0 0 12px #e64c4c;}
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0; left:0; width: 100%; height: 100%;
+            pointer-events: none;
+            background: repeating-radial-gradient(circle at 20% 30%, rgba(190, 60, 60, 0.08) 1px, transparent 2px);
+            z-index: 1;
+        }
+
+        /* music player rose theme - autoplay only, no visible button */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(70, 20, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 8px 18px 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid #d87a7a;
+            box-shadow: 0 8px 20px #390f0f;
+            z-index: 100;
+            font-family: 'Segoe UI', sans-serif;
+            color: #ffd6d6;
+            transition: 0.3s;
+        }
+
+        .music-player:hover {
+            background: #872e2e;
+            border-color: #f0a0a0;
+        }
+
+        /* the button is hidden visually but remains for structure if needed */
+        .music-btn {
+            background: #cf7a7a;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #631f1f;
+            transition: 0.1s ease;
+            color: #2c0e0e;
+            border: 1px solid #f3baba;
+            opacity: 0;          /* hide button but keep in dom for autoplay context */
+            pointer-events: none; /* no interaction needed */
+            width: 0;             /* collapse to avoid any layout shift */
+            height: 0;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        .music-label i {
+            animation: softPulse 2s infinite;
+        }
+        @keyframes softPulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; text-shadow: 0 0 5px #ff8a8a; }
+        }
+
+        .envelope-card:hover .birthday-letter {
+            border-style: solid;
+            border-color: #e09b9b;
+        }
+        .envelope-card:hover .envelope-flap {
+            transform: translateX(-50%) rotateX(10deg);
+            filter: drop-shadow(0 8px 6px #cc9292);
+        }
+        .envelope-wrapper:hover ~ .butterflies .butterfly {
+            filter: drop-shadow(0 0 12px #ffb3b3) brightness(1.2);
+        }
+        .birthday-letter::before {
+            content: '';
+            position: absolute;
+            top: -8px; left: 10%;
+            width: 80%; height: 4px;
+            background: linear-gradient(90deg, transparent, #e65757, #f06a6a, #e65757, transparent);
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .envelope-card:hover .birthday-letter::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- red tint butterflies -->
+    <div class="butterflies">
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+        <div class="butterfly"><div class="body"></div><div class="ant1"></div><div class="ant2"></div></div>
+    </div>
+
+    <div class="sparkle" style="top: 12%; left: 88%;">🌹</div>
+    <div class="sparkle" style="top: 70%; left: 12%; animation-delay:1s;">🌹</div>
+    <div class="sparkle" style="top: 45%; left: 45%; animation-delay:2s;">🌹</div>
+    <div class="confetti"></div>
+
+    <!-- envelope with rose on the right of letter -->
+    <div class="envelope-wrapper">
+        <div class="envelope-card">
+            <div class="envelope-flap"></div>
+
+            <div class="address">
+                <span>🌹 2/21/2026 🌹</span>
+            </div>
+
+            <!-- birthday letter with rose to the right -->
+            <div class="birthday-letter">
+                <div class="letter-text">
+                    <h1> Happy 27th Birthday, Ate Kea </h1>
+                    <div class="greeting">Beloved [Ate Kea],</div>
+                    <div class="message">
+                        I hope your day is filled with happiness, laughter, and all the things that make you smile. May this new year of your life bring you success, peace, and beautiful moments. Always remember that you are appreciated and loved. Enjoy your special day and make wonderful memories. <br><br>
+                        I hope this year brings you endless love, thrilling adventures, 
+                        and moments as sweet as rose nectar. 
+                    </div>
+                    <div class="signature">
+                      greetings  , <br> - ur cousin nino <i></i>
+                    </div>
+                    <div class="heart-badge">
+                        
+                    </div>
+                </div>
+
+                <!-- SIMPLE ROSE (right side) -->
+                <div class="rose-side">
+                    <div class="simple-rose">
+                        🌹
+                    </div>
+                    <div class="stem-leaf">
+                        🌿
+                    </div>
+                    <div style="font-size: 1.8rem; color: #a55454; margin-top: 8px;"></div>
+                </div>
+            </div>
+
+            <div class="stamp" title="rose stamp">
+                🌹
+            </div>
+            <div class="open-me">
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO – AUTOPLAY ONLY, NO BUTTON VISIBLE -->
+    <audio id="bgMusic" autoplay loop preload="auto" style="display: none;">
+        <source src="NIKI - You'll Be in My Heart (Lyrics) ft. Phil Collins.mp3" type="audio/mpeg">
+        <!-- fallback message if audio fails to load (silent) -->
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- music indicator (visual only) – no clickable button, just ambiance -->
+    <div class="music-player" style="pointer-events: none;">
+        <span class="music-label"><i>🎵</i> NIKI - You'll Be in My Heart ·  softly playing  <i> <3 </i></span>
+        <!-- hidden dummy button (no interaction) but keeps layout from original -->
+        <button class="music-btn" aria-hidden="true" style="display: none;"></button>
+    </div>
+
+    <script>
+        (function() {
+            // AUTOPLAY HANDLER: ensures music starts as soon as possible
+            const music = document.getElementById('bgMusic');
+            if (music) {
+                // Force play after any user gesture, but also immediately (browser may block)
+                music.volume = 0.6;  // comfortable background level
+                let played = false;
+                
+                // Attempt autoplay directly
+                const playPromise = music.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        // Autoplay blocked — wait for first click/touch anywhere.
+                        // Since user asked "do not add button", we attach a one-time
+                        // listener to the whole document to start music on first interaction.
+                        const startAudioOnce = () => {
+                            if (!played) {
+                                music.play().then(() => {
+                                    played = true;
+                                }).catch(e => console.log('still blocked?', e));
+                                document.removeEventListener('click', startAudioOnce);
+                                document.removeEventListener('touchstart', startAudioOnce);
+                                document.removeEventListener('keydown', startAudioOnce);
+                            }
+                        };
+                        document.addEventListener('click', startAudioOnce);
+                        document.addEventListener('touchstart', startAudioOnce);
+                        document.addEventListener('keydown', startAudioOnce);
+                    });
+                }
+
+                // envelope click -> extra butterflies (preserved from original)
+                const envelope = document.querySelector('.envelope-card');
+                const container = document.querySelector('.butterflies');
+                
+                function createTempButterfly(x, y) {
+                    const temp = document.createElement('div');
+                    temp.className = 'butterfly';
+                    temp.style.left = (x / window.innerWidth * 100) + '%';
+                    temp.style.top = (y / window.innerHeight * 100) + '%';
+                    temp.style.animation = 'fly 6s ease-out forwards';
+                    temp.style.width = '40px';
+                    temp.style.height = '35px';
+                    temp.style.opacity = '0.9';
+                    temp.style.zIndex = '999';
+                    temp.innerHTML = '<div class="body"></div><div class="ant1"></div><div class="ant2"></div>';
+                    container.appendChild(temp);
+                    setTimeout(() => temp.remove(), 6000);
+                }
+                
+                if (envelope) {
+                    envelope.addEventListener('click', function(e) {
+                        const rect = envelope.getBoundingClientRect();
+                        const cx = rect.left + rect.width/2;
+                        const cy = rect.top + rect.height/2;
+                        for (let i=0; i<3; i++) {
+                            setTimeout(() => {
+                                createTempButterfly(cx + (Math.random()*100-50), cy + (Math.random()*80-40));
+                            }, i*120);
+                        }
+                    });
+                }
+            }
+
+            // Remove any leftover startBtn / overlay references (original code snippet leftover)
+            // Also we can set the friend's name to something generic as placeholder, or leave as is.
+            // Optional: replace [Friend's Name] with "Rose" for more charm.
+            const greetingEl = document.querySelector('.greeting');
+            if (greetingEl) {
+                greetingEl.innerText = 'Beloved Ate Kea,';
+            }
+        })();
+    </script>
+
+    <div style="position: fixed; bottom: 12px; right: 20px; background: rgba(80, 20, 20, 0.8); padding: 8px 18px; border-radius: 60px; backdrop-filter: blur(3px); font-size: 1rem; color:#fad5d5; border: 1px solid #d77a7a; z-index: 40;">
+        Happy Birthday <3 <3
+    </div>
+</body>
+</html>
